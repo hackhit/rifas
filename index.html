@@ -1,22 +1,87 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es-VE">
   <head>
     <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta
+      name="description"
+      content="Panel avanzado de gestión de Rifas La Favorita: dashboard administrativo, estadísticas y control integral de rifas online."
+    />
+    <meta name="theme-color" content="#050507" />
+    <meta name="color-scheme" content="dark" />
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests" />
+
+    <title>Rifas La Favorita · Panel de Control</title>
+
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
-    <title>Raffle System Dashboard</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Mejora de rendimiento: preconexión a CDNs críticos -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="dns-prefetch" href="https://aistudiocdn.com" />
+
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+      :root {
+        color-scheme: dark;
+        --color-scrollbar-track: transparent;
+        --color-scrollbar-thumb: #27272a;
+        --color-scrollbar-thumb-hover: #3f3f46;
+      }
+
+      /* Scrollbar limpio y consistente */
+      ::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: var(--color-scrollbar-track);
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--color-scrollbar-thumb);
+        border-radius: 3px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: var(--color-scrollbar-thumb-hover);
+      }
+
+      .glass-panel {
+        background: rgba(18, 18, 20, 0.7);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+      }
+
+      .input-fiori {
+        background: transparent;
+        border-bottom: 1px solid #3f3f46;
+        transition: all 0.3s ease;
+      }
+      .input-fiori:focus {
+        border-bottom: 1px solid #8b5cf6;
+        box-shadow: 0 1px 0 0 #8b5cf6;
+        outline: none;
+      }
+    </style>
+
+    <!-- Tailwind: primero la config, luego el script CDN -->
     <script>
-      tailwind.config = {
+      window.tailwind = window.tailwind || {};
+      window.tailwind.config = {
+        darkMode: 'class',
         theme: {
           extend: {
             colors: {
-              // Apple Soft Palette (Deep Dark Mode)
-              'soft-bg': '#050507', // Casi negro absoluto
-              'soft-card': '#121214', // Panel sutil
-              'soft-blue': '#3B82F6', 
+              'soft-bg': '#050507',
+              'soft-card': '#121214',
+              'soft-blue': '#3B82F6',
               'soft-green': '#10B981',
               'soft-red': '#EF4444',
               'soft-yellow': '#F59E0B',
@@ -24,97 +89,86 @@
               'soft-gray': '#9CA3AF',
               'brand-purple': '#A855F7',
               'brand-pink': '#EC4899',
-              'brand-orange': '#F97316',
+              'brand-orange': '#F97316'
             },
             fontFamily: {
-              sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'Helvetica', 'Arial', 'sans-serif'],
-              mono: ['JetBrains Mono', 'Fira Code', 'monospace'],
+              sans: [
+                'Inter',
+                '-apple-system',
+                'BlinkMacSystemFont',
+                'Segoe UI',
+                'Roboto',
+                'Helvetica',
+                'Arial',
+                'sans-serif'
+              ],
+              mono: ['JetBrains Mono', 'Fira Code', 'monospace']
             },
             boxShadow: {
-              'glass': '0 8px 32px 0 rgba(0, 0, 0, 0.37)',
-              'glow': '0 0 20px rgba(139, 92, 246, 0.15)',
+              glass: '0 8px 32px 0 rgba(0, 0, 0, 0.37)',
+              glow: '0 0 20px rgba(139, 92, 246, 0.15)',
               'glow-blue': '0 0 20px rgba(59, 130, 246, 0.15)',
-              'glow-red': '0 0 20px rgba(239, 68, 68, 0.15)',
+              'glow-red': '0 0 20px rgba(239, 68, 68, 0.15)'
             },
             backgroundImage: {
-               'instagram-gradient': 'linear-gradient(45deg, #F59E0B 0%, #EC4899 50%, #8B5CF6 100%)',
-               'glass-gradient': 'linear-gradient(180deg, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0.00) 100%)',
-               'shiny-card': 'linear-gradient(145deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.01) 100%)',
+              'instagram-gradient':
+                'linear-gradient(45deg, #F59E0B 0%, #EC4899 50%, #8B5CF6 100%)',
+              'glass-gradient':
+                'linear-gradient(180deg, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0.00) 100%)',
+              'shiny-card':
+                'linear-gradient(145deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.01) 100%)'
             },
             animation: {
               'fade-in': 'fadeIn 0.5s ease-out',
               'fade-in-up': 'fadeInUp 0.5s ease-out',
-              'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+              'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite'
             },
             keyframes: {
               fadeIn: {
                 '0%': { opacity: '0' },
-                '100%': { opacity: '1' },
+                '100%': { opacity: '1' }
               },
               fadeInUp: {
                 '0%': { opacity: '0', transform: 'translateY(10px)' },
-                '100%': { opacity: '1', transform: 'translateY(0)' },
+                '100%': { opacity: '1', transform: 'translateY(0)' }
               }
             }
           }
         }
+      };
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Import map para AI Studio / módulos remotos -->
+    <script type="importmap">
+      {
+        "imports": {
+          "react": "https://aistudiocdn.com/react@^19.2.0",
+          "react/": "https://aistudiocdn.com/react@^19.2.0/",
+          "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+          "lucide-react": "https://aistudiocdn.com/lucide-react@^0.554.0",
+          "recharts": "https://aistudiocdn.com/recharts@^3.4.1",
+          "lodash": "https://aistudiocdn.com/lodash@^4.17.21",
+          "preact": "https://aistudiocdn.com/preact@^10.19.3"
+        }
       }
     </script>
-  <script type="importmap">
-{
-  "imports": {
-    "react": "https://aistudiocdn.com/react@^19.2.0",
-    "react/": "https://aistudiocdn.com/react@^19.2.0/",
-    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.554.0",
-    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
-    "recharts": "https://aistudiocdn.com/recharts@^3.4.1",
-    "lodash": "https://aistudiocdn.com/lodash@^4.17.21",
-    "preact": "https://aistudiocdn.com/preact@^10.19.3"
-  }
-}
-</script>
-<style>
-  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
 
-  /* Custom Scrollbar for that clean look */
-  ::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
-  }
-  ::-webkit-scrollbar-track {
-    background: transparent;
-  }
-  ::-webkit-scrollbar-thumb {
-    background: #27272A;
-    border-radius: 3px;
-  }
-  ::-webkit-scrollbar-thumb:hover {
-    background: #3F3F46;
-  }
-  
-  .glass-panel {
-    background: rgba(18, 18, 20, 0.7);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border: 1px solid rgba(255, 255, 255, 0.06);
-    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
-  }
+    <link rel="stylesheet" href="/index.css" />
+  </head>
+  <body
+    class="bg-soft-bg text-gray-200 antialiased selection:bg-brand-purple/30 selection:text-white font-sans"
+  >
+    <!-- Accesibilidad: salto al contenido principal -->
+    <a
+      href="#root"
+      class="sr-only focus:not-sr-only focus:absolute focus:m-4 focus:rounded-xl focus:bg-soft-card focus:px-4 focus:py-2"
+    >
+      Ir al contenido principal
+    </a>
 
-  .input-fiori {
-    background: transparent;
-    border-bottom: 1px solid #3F3F46;
-    transition: all 0.3s ease;
-  }
-  .input-fiori:focus {
-    border-bottom: 1px solid #8B5CF6;
-    box-shadow: 0 1px 0 0 #8B5CF6;
-    outline: none;
-  }
-</style>
-<link rel="stylesheet" href="/index.css">
-</head>
-  <body class="bg-soft-bg text-gray-200 antialiased selection:bg-brand-purple/30 selection:text-white font-sans">
     <div id="root"></div>
+
     <script type="module" src="/index.tsx"></script>
   </body>
 </html>
