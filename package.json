@@ -14,7 +14,7 @@
     "react-dom": "^19.2.0",
     "recharts": "^3.4.1",
     "lodash": "^4.17.21",
-    "preact": "^10.19.3"
+    "preact": "^10.27.3"
   },
   "devDependencies": {
     "@types/node": "^22.14.0",
